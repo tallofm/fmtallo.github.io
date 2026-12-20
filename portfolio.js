@@ -7,24 +7,12 @@ const projects = [
     tools: 'PostgreSQL, Jupyter, K-Means',
     summary: 'Mapping areas that resemble known geothermal sites.',
     notes: [
-      'A renewable energy company needed to prioritize areas for exploration. I led the team that took on that question for our MS in Data Science capstone at the Asian Institute of Management.',
-      'I prepared spatial features in PostgreSQL and Jupyter, then used K-Means to group locations by their geology, geochemistry, and geophysics. We compared those groups with known geothermal sites at a resolution of 10 meters.',
-      'I also coordinated work on the supervised models and the interactive map. The map gave the exploration team a way to review candidate areas before committing resources to fieldwork.'
+      'A renewable energy company wanted to know where to explore next. I led the team that tackled this question for our MS in Data Science capstone at the Asian Institute of Management.',
+      'I used PostgreSQL and Jupyter to prepare the spatial data, then applied K-Means clustering to compare areas with known geothermal sites at 10-meter resolution.',
+      'Our geospatial similarity analysis reached 99.2% test precision when we combined geology, geochemistry, and geophysics. With two of the three, test precision was 89.8%.',
+      'I also led the work on supervised learning models and an interactive map that let the exploration team review candidate areas before heading into the field.'
     ],
     footnote: 'The cover is an illustration. It contains no field data or drilling locations.'
-  },
-  {
-    id: 'harmonic-lab',
-    name: 'Harmonic Lab',
-    category: 'Apps',
-    tools: 'Python, Web Audio, MIDI',
-    repo: 'harmonic-lab',
-    summary: 'A browser synthesizer for exploring chord progressions and overtones.',
-    notes: [
-      'Why do some notes sound rough together? Harmonic Lab calculates the overtones of each note and estimates how much the frequencies interfere with each other.',
-      'The browser plays the notes through Web Audio. I wrote a Python encoder that turns a progression into a MIDI file you can open in a music editor.',
-      'Try the example progression from the project. It moves from Cmaj7 through Am7 and Dm7 to G7.'
-    ]
   },
   {
     id: 'still-on-shift',
@@ -46,8 +34,8 @@ const projects = [
     tools: 'Next.js, TypeScript, Prisma, SQLite',
     summary: 'A personal finance app for forecasting cash flow and splitting shared bills.',
     notes: [
-      'I built Tabby to see how much cash would be left after upcoming payments. Its timeline flags the day a scheduled check or automatic debit could bring an account below its minimum balance.',
-      'For a shared meal, you can assign each item on the receipt to the people who ordered it. Tabby flags any split that adds up to more than the bill.'
+      'A check can clear a day before payday. Tabby plots scheduled checks and automatic debits on a timeline and flags the day an account could dip below its minimum balance.',
+      'I also built a way to split a restaurant bill by item. You can assign each dish to the people who ordered it. Tabby flags any split that adds up to more than the bill.'
     ]
   },
   {
@@ -73,17 +61,6 @@ const projects = [
     ]
   },
   {
-    id: 'sonica-studio',
-    name: 'Sonica Studio',
-    category: 'Apps',
-    tools: 'Python, JavaScript, Web Audio, MIDI',
-    summary: 'A browser music studio that builds arrangements from a genre, mood, and era.',
-    notes: [
-      'I wanted to hear how the same musical idea might sound in different styles. Sonica Studio builds separate parts for vocals, lead melody, chords, bass, and drums.',
-      'You can inspect the waveform and frequency spectrum as the track plays. Export a stereo WAV to share the mix or a multitrack MIDI file to edit individual parts.'
-    ]
-  },
-  {
     id: 'crop-disease',
     name: 'Crop Disease Detection',
     category: 'Data science',
@@ -92,28 +69,6 @@ const projects = [
     notes: [
       'A drone can photograph a field much faster than someone can review each image. I trained object detection models in PyTorch to locate signs of Northern Leaf Blight in maize.',
       'I deployed the inference pipeline on Amazon EMR to process batches of aerial images.'
-    ]
-  },
-  {
-    id: 'matcha-pos',
-    name: 'Ame Matcha POS',
-    category: 'Apps',
-    tools: 'Flask, SQLite, DuckDB',
-    summary: 'Connecting a café’s orders to ingredient inventory and sales reports.',
-    notes: [
-      'A switch from dairy to oat milk changes which ingredient the shop needs to replenish. The point-of-sale app tracks the recipe and the changes a customer makes to it.',
-      'SQLite records orders. DuckDB handles reporting so the shop can check hourly sales and gross margins.'
-    ]
-  },
-  {
-    id: 'retro-arcade',
-    name: 'Retro Arcade',
-    category: 'Games',
-    tools: 'Python, Flask, JavaScript, Canvas, Web Audio',
-    summary: 'A browser arcade with 4 games, synthesized sound effects, and a shared leaderboard.',
-    notes: [
-      'I used Canvas to draw each game and Web Audio to generate the sounds as you play. A Flask app tracks high scores for each game and runs a Hall of Fame across the arcade.',
-      'Guests can enter 3 initials after a game. Registered players can keep scores on their profiles and trade strategies on the discussion board.'
     ]
   },
   {
@@ -158,28 +113,6 @@ const projects = [
     notes: [
       'Pick a combination of types to check weaknesses, resistances, and immunities. You can also look up a move and find which Pokémon can learn it.',
       'The Flask app keeps PokéAPI responses in memory and on disk so repeated searches can reuse the same data.'
-    ]
-  },
-  {
-    id: 'ml-pipeline',
-    name: 'ML Pipeline Example',
-    category: 'Data science',
-    tools: 'Python, pandas, scikit-learn',
-    repo: 'ml-pipeline-example',
-    summary: 'A small example of how to separate preprocessing, training, and evaluation.',
-    notes: [
-      'This example uses 100 synthetic rows to show how data moves through a classification pipeline. A single script splits the data, trains a random forest, and reports accuracy on the held-out rows.'
-    ]
-  },
-  {
-    id: 'eigendecomposition',
-    name: 'Markov Chains',
-    category: 'Data science',
-    tools: 'Jupyter Notebook, linear algebra',
-    repo: 'LT2_MDS_HWSW',
-    summary: 'A group notebook on eigenvalues, diagonalization, and Markov chains.',
-    notes: [
-      'How does a system evolve after many transitions? This team exercise explores that question through eigenvalues and matrix diagonalization.'
     ]
   }
 ];
@@ -226,7 +159,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Match a repository slug such as retro_arcade to its display name.
+// Search treats spaces, hyphens and underscores alike and ignores accents.
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_]+/g, ' ');
 
 function renderIndex() {
@@ -284,53 +217,6 @@ async function loadRepositories() {
   }
 }
 
-// Play the four chords in the Harmonic Lab README, using gentle sine envelopes.
-let audio;
-function stopPreview() {
-  if (audio) audio.close();
-  audio = null;
-}
-
-function addPreview(actions) {
-  if (!window.AudioContext) return;
-  const button = element('button', 'Play chords', 'button');
-  button.type = 'button';
-  button.addEventListener('click', () => {
-    if (audio) {
-      stopPreview();
-      button.textContent = 'Play chords';
-      return;
-    }
-    const context = new AudioContext();
-    audio = context;
-    button.textContent = 'Stop chords';
-    const chords = [[60,64,67,71], [57,60,64,67], [62,65,69,72], [55,59,62,65]];
-    const start = context.currentTime;
-    chords.forEach((chord, index) => {
-      const time = start + index * 1.15;
-      const gain = context.createGain();
-      gain.connect(context.destination);
-      gain.gain.setValueAtTime(0, time);
-      gain.gain.linearRampToValueAtTime(.048, time + .04);
-      gain.gain.exponentialRampToValueAtTime(.0001, time + 1.45);
-      for (const pitch of chord) {
-        const tone = context.createOscillator();
-        tone.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
-        tone.connect(gain);
-        tone.start(time);
-        tone.stop(time + 1.5);
-      }
-    });
-    setTimeout(() => {
-      if (audio === context) {
-        stopPreview();
-        button.textContent = 'Play chords';
-      }
-    }, 5000);
-  });
-  actions.append(button);
-}
-
 function showProject() {
   const project = projects.find(item => location.hash === '#project/' + item.id);
   if (!project) {
@@ -348,7 +234,6 @@ function showProject() {
   for (const paragraph of project.notes) note.append(element('p', paragraph));
   if (project.footnote) note.append(element('small', project.footnote));
   const actions = element('div', '', 'actions');
-  if (project.id === 'harmonic-lab') addPreview(actions);
   if (project.demo) {
     const label = project.id === 'still-on-shift' ? 'Play First Night' : 'Open project';
     actions.append(linkWithArrow(project.demo, label, 'button primary'));
@@ -376,12 +261,10 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener('close', () => {
-  stopPreview();
   if (!location.hash.startsWith('#project/')) return;
   if (history.state?.fromPortfolio) history.back();
   else history.replaceState(null, '', location.href.split('#')[0]);
 });
-window.addEventListener('pagehide', stopPreview);
 
 renderIndex();
 showProject();
