@@ -51,6 +51,17 @@ const projects = [
     ]
   },
   {
+    id: 'foxthread',
+    name: 'FoxThread',
+    category: 'Apps',
+    tools: 'React, Node.js, Swift, Electron',
+    summary: 'A coding workspace for switching AI models midway through a project.',
+    notes: [
+      'I built FoxThread for Mac and Windows so I could pick up a task with a different model without explaining the project all over again.',
+      'The workspace keeps a local archive of earlier decisions. I can choose which files and notes to share with the next model, preview the request, and review proposed edits line by line.'
+    ]
+  },
+  {
     id: 'creditpass',
     name: 'CreditPass',
     category: 'Data science',
@@ -59,6 +70,17 @@ const projects = [
     notes: [
       'A borrower who has never held a bank loan has little repayment history for a lender to review. I co-designed CreditPass to explore whether alternative data and psychometric assessments could help fill that gap in Southeast Asia.',
       'I represented the Asian Institute of Management at the 2025 APRU × Google Tech Policy Hackathon in Bangkok. Our proposal was a Top 6 finalist in a field of 299 students from 40 universities.'
+    ]
+  },
+  {
+    id: 'sonica-studio',
+    name: 'Sonica Studio',
+    category: 'Apps',
+    tools: 'Python, JavaScript, Web Audio, MIDI',
+    summary: 'A browser music studio that builds arrangements from a genre, mood, and era.',
+    notes: [
+      'I wanted to hear how the same musical idea might sound in different styles. Sonica Studio builds separate parts for vocals, lead melody, chords, bass, and drums.',
+      'You can inspect the waveform and frequency spectrum as the track plays. Export a stereo WAV to share the mix or a multitrack MIDI file to edit individual parts.'
     ]
   },
   {
@@ -74,13 +96,24 @@ const projects = [
   },
   {
     id: 'matcha-pos',
-    name: 'Matcha POS',
+    name: 'Ame Matcha POS',
     category: 'Apps',
     tools: 'Flask, SQLite, DuckDB',
     summary: 'Connecting a café’s orders to ingredient inventory and sales reports.',
     notes: [
       'A switch from dairy to oat milk changes which ingredient the shop needs to replenish. The point-of-sale app tracks the recipe and the changes a customer makes to it.',
       'SQLite records orders. DuckDB handles reporting so the shop can check hourly sales and gross margins.'
+    ]
+  },
+  {
+    id: 'retro-arcade',
+    name: 'Retro Arcade',
+    category: 'Games',
+    tools: 'Python, Flask, JavaScript, Canvas, Web Audio',
+    summary: 'A browser arcade with 4 games, synthesized sound effects, and a shared leaderboard.',
+    notes: [
+      'I used Canvas to draw each game and Web Audio to generate the sounds as you play. A Flask app tracks high scores for each game and runs a Hall of Fame across the arcade.',
+      'Guests can enter 3 initials after a game. Registered players can keep scores on their profiles and trade strategies on the discussion board.'
     ]
   },
   {
@@ -193,21 +226,22 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Match a repository slug such as retro_arcade to its display name.
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[-_]+/g, ' ');
 
 function renderIndex() {
   const category = filters.querySelector('[aria-pressed="true"]').textContent;
-  const terms = normalize(search.value.trim()).split(/\s+/);
+  const terms = normalize(search.value).trim().split(/\s+/);
   let count = 0;
   for (const project of projects) {
-    // Keep existing links mounted so a slow GitHub response never steals focus.
+    // Keep the same links mounted when a filter changes.
     if (!project.row) {
       project.row = linkWithArrow('#project/' + project.id, '', 'entry');
       project.row.prepend(element('h3', project.name), element('p', project.summary));
       project.searchText = normalize([project.name, project.repo, project.category, project.tools, project.summary, ...project.notes].join(' '));
       list.append(project.row);
     }
-    const inCategory = category === 'All' || project.category === category || (category === 'GitHub' && project.repo);
+    const inCategory = category === 'All' || project.category === category || (category === 'Public GitHub' && project.repo);
     project.row.hidden = !inCategory || !terms.every(word => project.searchText.includes(word));
     if (!project.row.hidden) count++;
   }
@@ -230,32 +264,20 @@ select('#empty button').addEventListener('click', () => {
   search.focus();
 });
 
-// Public additions extend the hand-written entries. The curated copy always wins.
+// A public feed cannot verify local ownership. Only enrich existing entries.
 async function loadRepositories() {
   try {
     const response = await fetch('https://api.github.com/users/tallofm/repos?per_page=100&sort=updated', {credentials: 'omit'});
     if (!response.ok) return;
     const repos = await response.json();
-    const originalCount = projects.length;
-    const known = new Set(projects.map(project => project.repo));
     for (const repo of repos) {
-      if (repo.private || repo.fork || !repo.size || !repo.name || repo.name === 'fmtallo.github.io' || known.has(repo.name)) continue;
-      let demo;
-      if (repo.homepage && /^https?:\/\//i.test(repo.homepage)) demo = repo.homepage;
-      projects.push({
-        id: 'repo-' + repo.name,
-        name: repo.name,
-        repo: repo.name,
-        category: 'GitHub',
-        tools: repo.language || 'Public repository',
-        summary: repo.description || repo.language || 'Public repository',
-        notes: [repo.description || 'Explore the source files on GitHub.'],
-        demo
-      });
-    }
-    if (projects.length !== originalCount) {
-      renderIndex();
-      if (!dialog.open) showProject();
+      if (repo.private || repo.fork || !repo.size || !repo.name) continue;
+      const project = projects.find(item => item.repo === repo.name);
+      if (!project || project.demo || !/^https?:\/\//i.test(repo.homepage)) continue;
+      project.demo = repo.homepage;
+      if (dialog.open && location.hash === '#project/' + project.id) {
+        dialog.querySelector('.actions').prepend(linkWithArrow(project.demo, 'Open project', 'button primary'));
+      }
     }
   } catch {
     // Offline and rate-limited visits still have the local project list.

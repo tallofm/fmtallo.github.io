@@ -32,7 +32,8 @@ Open `index.html` directly, or run `python3 -m http.server 4176 --bind 127.0.0.1
 
 - Edit the introduction, featured cards, and biography in `index.html`. Layout and typography live in `style.css`.
 - Add projects to the `projects` array in `portfolio.js`. Keep each `id` stable so links such as `#project/harmonic-lab` stay valid. Set `repo` to the exact public repository name when applicable. Use `demo` for a public demo URL.
-- The index loads the curated entries first, then checks the 100 most recently updated public repositories for additions. It skips forks, empty repositories, this site, and entries already listed. The curated entries and search stay available if GitHub rate-limits the request or the network is offline.
+- For new entries, confirm that the project is on the Mac and that its Git history matches a repository on GitHub. Keep one entry per project even if multiple checkouts exist. Describe private projects without linking to restricted code.
+- The index checks the 100 most recently updated public repositories for homepage links on projects already listed. A new repository alone cannot add a project to the index. The portfolio and search remain available offline.
 - Before publishing, check the contact details, project descriptions, and public destinations. Test a direct project link, browser Back, Escape, mobile navigation, and a search with no results.
 
 Font licenses are included for [Newsreader](assets/fonts/Newsreader-OFL.txt) and [Inter](assets/fonts/Inter-LICENSE.txt).
