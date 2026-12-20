@@ -1,30 +1,184 @@
 <!doctype html>
-  <html lang="en">
-  <head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Apps and projects by FM Tallo">
-  <title>FM Tallo — Project Index</title>
-<style>
-:root{--paper:#f2f0e9;--ink:#202321;--muted:#62675f;--rule:#bfc2b7;--accent:#b63f2e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}a{color:inherit}a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.mono{font:700 .74rem/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.07em;text-transform:uppercase}
-header{border-bottom:1px solid var(--ink)}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0}nav a{text-decoration:none}nav a:hover,.project a:hover{color:var(--accent)}.mark{color:var(--accent)}.hero{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end;padding:100px 0 88px}.hero h1{font:normal clamp(4rem,10vw,8.5rem)/.85 Georgia,serif;letter-spacing:-.055em;margin:18px 0 0}.hero .intro{max-width:300px;border-top:2px solid var(--accent);padding-top:14px}.hero p{font-size:1.12rem;margin:10px 0 20px}.arrow{font-weight:700;text-decoration:none;border-bottom:1px solid;padding-bottom:4px}
-.section{border-top:1px solid var(--ink);padding:22px 0 70px}.section-title{display:flex;justify-content:space-between;gap:24px;align-items:baseline;flex-wrap:wrap}.section h2{font:normal clamp(2rem,5vw,3.5rem)/1 Georgia,serif;letter-spacing:-.03em;margin:14px 0 28px}.featured{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}.feature{padding:24px 30px 28px 0}.feature+ .feature{border-left:1px solid var(--rule);padding-left:30px}.feature h3{font:normal 1.8rem Georgia,serif;margin:20px 0 10px}.feature p{color:var(--muted);max-width:38ch;min-height:3em}.feature a{text-decoration:none;border-bottom:1px solid}.feature a:hover{color:var(--accent)}
-  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.section-head h2{margin-bottom:6px}.sub,.status{color:var(--muted)}.search{font:inherit;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;width:min(270px,100%);border-radius:0}.list{border-top:1px solid var(--ink);margin-top:30px}.project{display:grid;grid-template-columns:65px minmax(180px,1.1fr) 1.5fr auto;gap:20px;align-items:start;border-bottom:1px solid var(--rule);padding:22px 0}.number,.tag{color:var(--muted)}.project h3{font-size:1.1rem;margin:0;overflow-wrap:anywhere}.project p{color:var(--muted);margin:0}.links{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;font-weight:700}.links a{text-decoration:none;border-bottom:1px solid}.status{margin:22px 0}footer{border-top:1px solid var(--ink);padding:24px 0 45px}footer .wrap{display:flex;justify-content:space-between;gap:20px}@media(max-width:720px){.hero{grid-template-columns:1fr;padding:65px 0}.hero .intro{max-width:480px}.featured{grid-template-columns:1fr}.feature+ .feature{border-left:0;border-top:1px solid var(--rule);padding-left:0}.project{grid-template-columns:40px 1fr}.project p,.links{grid-column:2}.section{padding-bottom:48px}}
-</style>
-  </head>
-  <body>
-  <header><nav class="wrap mono" aria-label="Main navigation"><a href="#top"><span class="mark">FM Tallo /</span> Project index</a><a href="https://github.com/tallofm">GitHub ↗</a></nav></header>
-  <main id="top" class="wrap"><section class="hero"><div><div class="mono mark">Apps / tools / experiments</div><h1>FM<br>Tallo.</h1></div><div class="intro"><div class="mono">A living index</div><p>Projects I build, from music tools to web experiments.</p><a class="arrow" href="#index">Browse the index ↓</a></div></section>
-<section class="section"><div class="section-title"><div><div class="mono mark">01 / In focus</div><h2>Selected work</h2></div><div class="mono">Two projects</div></div><div class="featured"><article class="feature"><div class="mono">Music / Python</div><h3>Harmonic Lab</h3><p>An acoustic physics and harmonic progression synthesizer.</p><a href="https://github.com/tallofm/harmonic-lab">View repository ↗</a></article><article class="feature"><div class="mono">Web / HTML</div><h3>Pokémon Web App</h3><p>A Pokémon web project.</p><a href="https://github.com/tallofm/pokemon-web-app">View repository ↗</a></article></div></section>
-  <section class="section" id="index"><div class="section-head"><div><div class="mono mark">02 / The index</div><h2>Public projects</h2><p class="sub">A live list from GitHub, including new public work.</p></div><input class="search" id="search" type="search" aria-label="Search projects" placeholder="Search the index"></div><p id="status" class="status" role="status">Loading projects…</p><div id="list" class="list"></div></section></main>
-  <footer><div class="wrap mono"><span>FM Tallo / Project index</span><a href="https://github.com/tallofm">GitHub ↗</a></div></footer>
-  <script>
-  const list=document.getElementById('list'),status=document.getElementById('status'),search=document.getElementById('search');let projects=[];
-const descriptions={'harmonic-lab':'An acoustic physics and harmonic progression synthesizer.','pokemon-web-app':'A Pokémon web project.'};
-function link(label,url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-function render(){const q=search.value.trim().toLowerCase();const found=projects.filter(p=>(p.name+' '+(p.description||'')+' '+(p.language||'')).toLowerCase().includes(q));list.replaceChildren();status.textContent=found.length?'':(projects.length?'No matching projects.':'No public projects found.');found.forEach((p,i)=>{const row=document.createElement('article');row.className='project';const n=document.createElement('div');n.className='number mono';n.textContent=String(i+1).padStart(2,'0');const heading=document.createElement('div');const title=document.createElement('h3');title.textContent=p.name;const tag=document.createElement('div');tag.className='tag mono';tag.textContent=p.language||'Project';heading.append(title,tag);const desc=document.createElement('p');desc.textContent=p.description||descriptions[p.name]||'Explore the repository on GitHub.';const links=document.createElement('div');links.className='links';links.append(link('Repository ↗',p.html_url));try{const u=new URL(p.homepage);if(['http:','https:'].includes(u.protocol))links.append(link('Open project ↗',u.href))}catch{}row.append(n,heading,desc,links);list.append(row)})}
-search.addEventListener('input',render);
-fetch('https://api.github.com/users/tallofm/repos?per_page=100&sort=updated').then(r=>{if(!r.ok)throw Error('GitHub unavailable');return r.json()}).then(data=>{projects=data.filter(p=>!p.fork&&p.name!=='fmtallo.github.io');render()}).catch(()=>{status.textContent='Projects could not be loaded. Visit GitHub to explore them.'});
-</script>
+  <title>Francis Tallo | Data science, banking technology &amp; teaching</title>
+  <meta name="description" content="Francis Tallo is a data scientist, banking technology manager, and university lecturer in Cebu City. Explore his work in forecasting, geothermal prospecting, music, and games.">
+  <meta name="theme-color" content="#faf9f5">
+  <meta property="og:title" content="Francis Tallo | Selected work">
+  <meta property="og:description" content="Data science, banking technology, and experiments in music and games. Based in Cebu City, Philippines.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tallofm.github.io/fmtallo.github.io/assets/peaks.webp">
+  <link rel="icon" href="assets/ft.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .menu, .tools, .search, .feature h3 svg { display: none; }
+      #work noscript a { text-decoration: underline; }
+      @media (max-width:740px) {
+        .topbar { flex-wrap: wrap; padding-top: 12px; }
+        nav { display: flex; position: static; order: 2; padding: 0; width: 100%; justify-content: space-between; gap: 6px; }
+        nav a { font-size: .8rem; }
+      }
+    </style>
+  </noscript>
+  <script defer src="portfolio.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M2.7 1.4h18.6a1.3 1.3 0 0 1 1.3 1.3v18.6a1.3 1.3 0 0 1-1.3 1.3H2.7a1.3 1.3 0 0 1-1.3-1.3V2.7a1.3 1.3 0 0 1 1.3-1.3Zm1.9 8H8v10H4.6zM6.3 4.3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8Zm4 5.1h3.2v1.4c.5-.9 1.6-1.7 3.2-1.7 3.4 0 4 2.2 4 5.1v5.2h-3.3v-4.7c0-1.1 0-2.7-1.8-2.7s-2 1.3-2 2.6v4.8h-3.3z"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap topbar">
+      <a class="wordmark" href="#top" aria-label="Francis Tallo, back to top"><img src="assets/ft.svg" alt="" width="52" height="32"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#work">Selected work</a>
+        <a href="#about">About me</a>
+        <a href="#index">Project index</a>
+      </nav>
+      <a class="button contact" href="#contact">Get in touch <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap">
+        <div class="intro">
+          <div class="mono location">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Cebu City, Philippines
+          </div>
+          <h1 id="name">Francis Tallo<span>.</span></h1>
+          <p>I’m a data scientist and university lecturer. I help banks forecast cash demand for ATMs and branches.</p>
+          <div class="hero-links">
+            <a class="button primary" href="#work">Explore my work <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="social" aria-label="GitHub" title="GitHub" href="https://github.com/tallofm"><svg aria-hidden="true"><use href="#github"/></svg></a>
+            <a class="social" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/francistallo/"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <img class="peaks" width="1680" height="970" fetchpriority="high" src="assets/peaks.webp" alt="">
+    </section>
+
+    <section class="wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <a class="text-link" href="#index">View all projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="cards">
+        <article class="feature">
+          <a href="#project/geothermal">
+            <div class="cover"><img src="assets/terrain-map.webp" alt="" width="1200" height="760"></div>
+            <span class="mono">Geospatial analysis</span>
+            <h3>Geothermal Prospecting <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <p>We compared rock, chemical, and geophysical data to narrow the search for new sites.</p>
+          </a>
+        </article>
+        <article class="feature">
+          <a href="#project/harmonic-lab">
+            <div class="cover"><img src="assets/harmonics.webp" alt="" width="1200" height="760"></div>
+            <span class="mono">Music &amp; physics</span>
+            <h3>Harmonic Lab <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <p>Listen to a chord, inspect its overtones, and export a progression as a MIDI file.</p>
+          </a>
+        </article>
+        <article class="feature">
+          <a href="#project/still-on-shift">
+            <div class="cover"><img src="assets/still-on-shift.jpg" alt="" width="1040" height="640"></div>
+            <span class="mono">Game development</span>
+            <h3>Still on Shift <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+            <p>A horror game set on an offshore station. When the pipes tap back, who’s listening?</p>
+          </a>
+        </article>
+      </div>
+      <noscript>
+        <p id="project/geothermal">I led the geothermal prospecting capstone at the Asian Institute of Management. I used PostgreSQL and K-Means to compare candidate areas with known geothermal sites.</p>
+        <p id="project/harmonic-lab"><a href="https://github.com/tallofm/harmonic-lab">See the Harmonic Lab source</a></p>
+        <p id="project/still-on-shift"><a href="https://still-on-shift.vercel.app/">Play Still on Shift</a></p>
+      </noscript>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="bio">
+          <h2 id="about-title">About me</h2>
+          <p>I started my banking career in 2011 at the Bank of the Philippine Islands. When I ran the cash center in Bacolod, I had to keep vault balances within the bank’s limits.</p>
+          <p>Today, I lead cash management projects at NCR Atleos. Before a bank changes its delivery schedule, I test forecasts against past withdrawals to estimate how much it could save.</p>
+          <p>At the University of San Carlos, I teach business analytics, data warehousing, and network science. I also evaluate AI models for clients. In my spare time, I build music tools and games.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/francistallo/">More on LinkedIn <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <div class="background">
+          <h3 class="mono">Current roles</h3>
+          <dl>
+            <div><dt>Business Analyst, Banking</dt><dd>NCR Atleos · Manager</dd></div>
+            <div><dt>Adjunct Faculty, Data Analytics &amp; Computing</dt><dd>University of San Carlos · Part-time</dd></div>
+            <div><dt>AI &amp; Data Science Evaluation Specialist</dt><dd>Independent Consulting (Remote) · Part-time contract</dd></div>
+          </dl>
+          <h3 class="mono">Education</h3>
+          <dl>
+            <div><dt>MS in Data Science</dt><dd>Asian Institute of Management · High Distinction</dd></div>
+            <div><dt>BS in Applied Physics</dt><dd>University of San Carlos · Summa Cum Laude</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="index" aria-labelledby="index-title">
+      <div class="section-head">
+        <h2 id="index-title">Project index</h2>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" placeholder="Search projects" aria-label="Search projects, topics, or tools" autocomplete="off">
+        </label>
+      </div>
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" aria-pressed="true">All</button>
+          <button type="button" aria-pressed="false">Data science</button>
+          <button type="button" aria-pressed="false">Apps</button>
+          <button type="button" aria-pressed="false">Games</button>
+          <button type="button" aria-pressed="false">GitHub</button>
+        </div>
+        <span id="status" role="status" class="mono"></span>
+      </div>
+      <div id="list"></div>
+      <div id="empty" hidden>
+        <p>No projects match your search.</p>
+        <button type="button" class="button">Clear filters</button>
+      </div>
+      <a class="text-link" href="https://github.com/tallofm?tab=repositories">Browse GitHub repositories <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch<span>.</span></h2>
+      <a class="email" href="mailto:tallofrancis@gmail.com">tallofrancis@gmail.com <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <div class="bottom">
+        <span class="mono">© Francis Tallo</span>
+        <a href="https://github.com/tallofm">GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <a href="https://www.linkedin.com/in/francistallo/">LinkedIn <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="project-name">
+    <button class="close" type="button" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="project-body"></div>
+  </dialog>
 </body>
 </html>
