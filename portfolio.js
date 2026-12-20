@@ -40,6 +40,17 @@ const projects = [
     footnote: 'The demo runs in a WebGL 2 browser. Headphones recommended. Contains gore and optional lightning effects.'
   },
   {
+    id: 'tabby',
+    name: 'Tabby',
+    category: 'Apps',
+    tools: 'Next.js, TypeScript, Prisma, SQLite',
+    summary: 'A personal finance app for forecasting cash flow and splitting shared bills.',
+    notes: [
+      'I built Tabby to see how much cash would be left after upcoming payments. Its timeline flags the day a scheduled check or automatic debit could bring an account below its minimum balance.',
+      'For a shared meal, you can assign each item on the receipt to the people who ordered it. Tabby flags any split that adds up to more than the bill.'
+    ]
+  },
+  {
     id: 'creditpass',
     name: 'CreditPass',
     category: 'Data science',
